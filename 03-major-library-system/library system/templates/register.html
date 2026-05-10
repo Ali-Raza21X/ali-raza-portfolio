@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <!-- ICON -->
+
+        <div class="auth-icon">
+            <i class='bx bx-user-plus'></i>
+        </div>
+
+        <!-- TITLE -->
+
+        <h2>Create Account</h2>
+
+        <p class="auth-subtitle">
+            Join the library management system today.
+        </p>
+
+        <!-- FORM -->
+
+        <form method="POST" class="auth-form">
+
+            {{ form.hidden_tag() }}
+
+            <!-- NAME -->
+
+            <div class="form-group">
+
+                <label>
+                    <i class='bx bx-user'></i>
+                    Full Name
+                </label>
+
+                {{ form.name(class="form-input") }}
+
+            </div>
+
+            <!-- EMAIL -->
+
+            <div class="form-group">
+
+                <label>
+                    <i class='bx bx-envelope'></i>
+                    Email Address
+                </label>
+
+                {{ form.email(class="form-input") }}
+
+            </div>
+
+            <!-- PASSWORD -->
+
+            <div class="form-group">
+
+                <label>
+                    <i class='bx bx-lock-alt'></i>
+                    Password
+                </label>
+
+                {{ form.password(class="form-input") }}
+
+            </div>
+
+            <!-- CONFIRM PASSWORD -->
+
+            <div class="form-group">
+
+                <label>
+                    <i class='bx bx-check-shield'></i>
+                    Confirm Password
+                </label>
+
+                {{ form.confirm_password(class="form-input") }}
+
+            </div>
+
+            <!-- BUTTON -->
+
+            {{ form.submit(class="auth-btn") }}
+
+        </form>
+
+        <!-- FOOTER -->
+
+        <div class="auth-footer">
+
+            <p>
+                Already have an account?
+
+                <a href="{{ url_for('user.login') }}">
+                    Login
+                </a>
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

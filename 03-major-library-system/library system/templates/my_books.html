@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+
+<div class="books-header">
+
+    <div>
+        <h2>My Borrowed Books</h2>
+
+        <p class="dashboard-text">
+            View and manage the books you currently borrowed.
+        </p>
+    </div>
+
+</div>
+
+<!-- TABLE -->
+
+<div class="table-container">
+
+    <table class="modern-table">
+
+        <thead>
+
+            <tr>
+                <th>ID</th>
+                <th>Book Name</th>
+                <th>Borrow Date</th>
+                <th>Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% if books %}
+
+                {% for borrow in books %}
+
+                <tr>
+
+                    <td>{{ borrow.id }}</td>
+
+                    <td>
+
+                        <div class="book-title">
+
+                            <i class='bx bx-book'></i>
+
+                            {{ borrow.book.title }}
+
+                        </div>
+
+                    </td>
+
+                    <td>{{ borrow.issue_date }}</td>
+
+                    <td>
+
+                        <a href="{{ url_for('user.return_book', borrow_id=borrow.id) }}"
+                           class="table-btn return-btn">
+
+                            <i class='bx bx-undo'></i>
+                            Return
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="4">
+
+                        <div class="empty-state">
+
+                            <i class='bx bx-book-open'></i>
+
+                            <p>No borrowed books found.</p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

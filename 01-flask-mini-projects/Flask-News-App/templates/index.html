@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Jazeera Top Headlines</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>📰 Al Jazeera English - Top Headlines</h1>
+        <p>Latest news updates</p>
+    </header>
+    
+    <main class="news-grid">
+        {% for title, description, image, url in context %}
+            {% if image %}  
+                <article class="news-card">
+                    <img src="{{ image }}" alt="{{ title }}" loading="lazy">
+                    <div class="card-content">
+                        <h2><a href="{{ url }}" target="_blank">{{ title }}</a></h2>
+                        <p>{{ description or 'No description available.' }}</p>
+                        <a href="{{ url }}" class="read-more" target="_blank">Read More →</a>
+                    </div>
+                </article>
+            {% endif %}
+        {% endfor %}
+    </main>
+    
+    {% if not context %}
+        <p style="text-align: center; padding: 2rem;">No news articles found. Check API key or try again later.</p>
+    {% endif %}
+</body>
+</html>
+
+
+
+</body>
+</html>

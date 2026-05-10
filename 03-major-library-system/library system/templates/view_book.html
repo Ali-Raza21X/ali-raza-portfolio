@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+
+<div class="books-header">
+
+    <div>
+        <h2>Library Books</h2>
+        <p class="dashboard-text">
+            Manage and explore all books in the library.
+        </p>
+    </div>
+
+</div>
+
+<!-- SEARCH BAR -->
+
+<div class="search-container">
+
+    <form method="GET" class="search-form">
+
+        <div class="search-box">
+
+            <i class='bx bx-search'></i>
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search books by title..."
+            >
+
+        </div>
+
+        <button type="submit" class="search-btn">
+            Search
+        </button>
+
+    </form>
+
+</div>
+
+<!-- BOOKS TABLE -->
+
+<div class="table-container">
+
+    <table class="modern-table">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Book</th>
+                <th>Author</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for book in books %}
+
+            <tr>
+
+                <td>{{ book.id }}</td>
+
+                <td>
+                    <div class="book-title">
+                        <i class='bx bx-book'></i>
+                        {{ book.title }}
+                    </div>
+                </td>
+
+                <td>{{ book.author }}</td>
+
+                <td>
+
+                    {% if book.availability %}
+
+                        <span class="status available">
+                            Available
+                        </span>
+
+                    {% else %}
+
+                        <span class="status borrowed">
+                            Borrowed
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+                <td>
+
+                    <div class="action-buttons">
+
+                        {% if book.availability %}
+
+                        <a href="{{ url_for('user.borrow_book', book_id=book.id) }}"
+                           class="table-btn borrow-btn">
+
+                            <i class='bx bx-book-add'></i>
+                            Borrow
+
+                        </a>
+
+                        {% else %}
+
+                        <button class="table-btn disabled-btn">
+
+                            <i class='bx bx-x-circle'></i>
+                            Unavailable
+
+                        </button>
+
+                        {% endif %}
+
+                        {% if current_user.role == 'admin' %}
+
+                        <a href="{{ url_for('admin.delete_book', book_id=book.id) }}"
+                           class="table-btn delete-btn">
+
+                            <i class='bx bx-trash'></i>
+                            Delete
+
+                        </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

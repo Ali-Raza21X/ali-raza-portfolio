@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+
+<div class="books-header">
+
+    <div>
+        <h2>Borrowers Records</h2>
+
+        <p class="dashboard-text">
+            Track borrowed books, users, and return activity.
+        </p>
+    </div>
+
+</div>
+
+<!-- TABLE -->
+
+<div class="table-container">
+
+    <table class="modern-table">
+
+        <thead>
+
+            <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Book</th>
+                <th>Issue Date</th>
+                <th>Return Date</th>
+                <th>Status</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% if records %}
+
+                {% for record in records %}
+
+                <tr>
+
+                    <!-- USER -->
+
+                    <td>
+
+                        <div class="user-cell">
+
+                            <div class="user-avatar">
+                                {{ record.user.name[0] | upper }}
+                            </div>
+
+                            <span>
+                                {{ record.user.name }}
+                            </span>
+
+                        </div>
+
+                    </td>
+
+                    <!-- EMAIL -->
+
+                    <td>{{ record.user.email }}</td>
+
+                    <!-- BOOK -->
+
+                    <td>
+
+                        <div class="book-title">
+
+                            <i class='bx bx-book'></i>
+
+                            {{ record.book.title }}
+
+                        </div>
+
+                    </td>
+
+                    <!-- ISSUE DATE -->
+
+                    <td>{{ record.issue_date }}</td>
+
+                    <!-- RETURN DATE -->
+
+                    <td>
+
+                        {% if record.return_date %}
+
+                            {{ record.return_date }}
+
+                        {% else %}
+
+                            <span class="pending-text">
+                                Not Returned
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <!-- STATUS -->
+
+                    <td>
+
+                        {% if record.returned %}
+
+                            <span class="status returned-status">
+                                Returned
+                            </span>
+
+                        {% else %}
+
+                            <span class="status active-status">
+                                Active
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="6">
+
+                        <div class="empty-state">
+
+                            <i class='bx bx-data'></i>
+
+                            <p>No borrower records found.</p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <!-- ICON -->
+
+        <div class="auth-icon">
+            <i class='bx bx-book-add'></i>
+        </div>
+
+        <!-- TITLE -->
+
+        <h2>Add New Book</h2>
+
+        <p class="auth-subtitle">
+            Add books to your library collection.
+        </p>
+
+        <!-- FORM -->
+
+        <form action="/addbook"
+              method="POST"
+              class="auth-form">
+
+            {{ form.hidden_tag() }}
+
+            <!-- BOOK NAME -->
+
+            <div class="form-group">
+
+                <label>
+                    <i class='bx bx-book'></i>
+                    Book Name
+                </label>
+
+                {{ form.book_name(class="form-input") }}
+
+            </div>
+
+            <!-- AUTHOR -->
+
+            <div class="form-group">
+
+                <label>
+                    <i class='bx bx-user'></i>
+                    Author Name
+                </label>
+
+                {{ form.book_writer(class="form-input") }}
+
+            </div>
+
+            <!-- YEAR -->
+
+            <div class="form-group">
+
+                <label>
+                    <i class='bx bx-calendar'></i>
+                    Published Year
+                </label>
+
+                {{ form.published_year(class="form-input") }}
+
+            </div>
+
+            <!-- BUTTON -->
+
+            {{ form.submit(class="auth-btn") }}
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

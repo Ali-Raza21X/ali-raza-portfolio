@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather App</title>
+<link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🌤 Weather App</h1>
+
+
+    <form method="POST" class="search-bar">
+        <input type="text" name="city" placeholder="Enter city name" required>
+        <button type="submit">Get Weather</button>
+    </form>
+
+
+    {% if weather %}
+    <div class="result-box">
+        <h2>{{ weather.city }}</h2>
+
+        <div class="item">
+            <span>🌡 Temperature:</span>
+            <span>{{ weather.temp }} °C</span>
+        </div>
+        <hr>
+        <div class="item">
+            <span>☁ Condition:</span>
+            <span>{{ weather.desc }}</span>
+        </div>
+        <hr>
+        <div class="item">
+            <span>💧 Humidity:</span>
+            <span>{{ weather.humidity }}%</span>
+        </div>
+        <hr>
+        <div class="item">
+            <span>🌬 Wind Speed:</span>
+            <span>{{ weather.wind }} m/s</span>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>

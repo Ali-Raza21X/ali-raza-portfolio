@@ -1,0 +1,8 @@
+# Same as before
+__pycache__/
+venv/
+env/
+.venv/
+*.pyc
+.env
+.DS_Store

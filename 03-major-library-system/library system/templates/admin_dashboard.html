@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- PAGE TITLE -->
+
+<div class="dashboard-header">
+    <div>
+        <h2>Welcome Back, Admin 👋</h2>
+        <p class="dashboard-text">
+            Here’s what’s happening in your library today.
+        </p>
+    </div>
+</div>
+
+<!-- STAT CARDS -->
+
+<div class="stats-container">
+
+    <!-- TOTAL BOOKS -->
+<a href="{{ url_for('user.view_book') }}" class="card-link">
+
+    <div class="stat-card">
+
+        <div class="stat-icon blue">
+            <i class='bx bx-book'></i>
+        </div>
+
+        <div class="stat-info">
+            <h3>{{ total_books }}</h3>
+            <p>Total Books</p>
+        </div>
+
+    </div>
+
+</a>
+    <!-- TOTAL USERS -->
+<a href="{{ url_for('user.view_book') }}" class="card-link">
+
+    <div class="stat-card">
+
+        <div class="stat-icon purple">
+            <i class='bx bx-check-circle'></i>
+        </div>
+
+        <div class="stat-info">
+            <h3>{{ available_books }}</h3>
+            <p>Available Books</p>
+        </div>
+
+    </div>
+
+</a>
+
+    <!-- ACTIVE BORROWS -->
+
+    <a href="{{ url_for('admin.borrowers_list') }}" class="card-link">
+
+    <div class="stat-card">
+
+        <div class="stat-icon orange">
+            <i class='bx bx-library'></i>
+        </div>
+
+        <div class="stat-info">
+            <h3>{{ active_borrows }}</h3>
+            <p>Active Borrows</p>
+        </div>
+
+    </div>
+
+</a>
+
+<!-- QUICK ACTIONS -->
+
+<div class="dashboard-actions">
+
+    <a href="{{ url_for('admin.add_book') }}" class="dashboard-btn">
+        <i class='bx bx-plus-circle'></i>
+        Add Book
+    </a>
+
+    <a href="{{ url_for('user.view_book') }}" class="dashboard-btn secondary-btn">
+        <i class='bx bx-book-open'></i>
+        Manage Books
+    </a>
+
+    <a href="{{ url_for('admin.borrowers_list') }}" class="dashboard-btn dark-btn">
+        <i class='bx bx-group'></i>
+        View Borrowers
+    </a>
+
+</div>
+
+{% endblock %}

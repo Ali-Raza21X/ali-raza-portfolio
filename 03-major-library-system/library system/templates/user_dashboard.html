@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HEADER -->
+
+<div class="dashboard-header">
+
+    <div>
+        <h2>Welcome, {{ current_user.name }} 👋</h2>
+
+        <p class="dashboard-text">
+            Explore books, manage your borrowed books, and enjoy your library experience.
+        </p>
+    </div>
+
+</div>
+
+<!-- STATS -->
+
+<div class="stats-container">
+
+    <!-- TOTAL BOOKS -->
+
+    <a href="{{ url_for('user.view_book') }}" class="card-link">
+
+        <div class="stat-card">
+
+            <div class="stat-icon blue">
+                <i class='bx bx-book'></i>
+            </div>
+
+            <div class="stat-info">
+                <h3>{{ total_books }}</h3>
+                <p>Total Books</p>
+            </div>
+
+        </div>
+
+    </a>
+
+    <!-- MY BORROWED BOOKS -->
+
+    <a href="{{ url_for('user.my_books') }}" class="card-link">
+
+        <div class="stat-card">
+
+            <div class="stat-icon green">
+                <i class='bx bx-book-reader'></i>
+            </div>
+
+            <div class="stat-info">
+                <h3>{{ my_active }}</h3>
+                <p>My Borrowed Books</p>
+            </div>
+
+        </div>
+
+    </a>
+
+</div>
+
+<!-- QUICK ACTIONS -->
+
+<div class="dashboard-actions">
+
+    <a href="{{ url_for('user.view_book') }}"
+       class="dashboard-btn">
+
+        <i class='bx bx-library'></i>
+        Browse Books
+
+    </a>
+
+    <a href="{{ url_for('user.my_books') }}"
+       class="dashboard-btn secondary-btn">
+
+        <i class='bx bx-book-open'></i>
+        My Books
+
+    </a>
+
+</div>
+
+{% endblock %}

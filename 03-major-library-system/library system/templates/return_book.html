@@ -1,0 +1,17 @@
+{%extends 'base.html'%}
+
+{%block content%}
+    <h1>welcome to return page</h1>
+
+<form action="{{url_for('return_book')}}" method="post">
+ {{ form.hidden_tag() }}
+
+    {{form.book_name.label}}
+
+    {{ form.book_name() }}
+<br><br><hr>
+    {{form.submit()}}
+</form>
+
+
+{%endblock%}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <title>TO-DO LIST</title>
+</head>
+<body>
+    <div>
+        <h1>TO DO LIST APP</h1>
+        <form action="/add" method="post">
+
+            <label for="">Enter Task:</label>
+            <input type="text" name="name">
+            <button type="submit">ADD TASK</button>
+        </form><br><br>
+    <table>
+        <tbody>
+            {%for todo in todo_display%}
+
+            <tr>
+                <td>{{todo.task_id}}</td>
+                <td>{{todo.name}}</td>
+                {% if todo.done==False %}
+                <td>NOT DONE</td>
+                {%else%}
+                <td>Done</td>               
+                {%endif%}
+                <td><a href="/update/{{todo.task_id}}">Update</a></td>
+                <td><a href="/delete/{{todo.task_id}}">Delete</a></td>
+            </tr>
+            {%endfor%}
+        </tbody>
+    </table>
+    </div>
+</body>
+</html>
